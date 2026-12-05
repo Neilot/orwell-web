@@ -437,6 +437,19 @@ export const en: Messages = {
     general: 'General (no topic)',
     others: 'Other topics',
     toggle: 'Split by topic',
+    all: 'Whole chat',
+    chatShareTitle: "The chat's messages, not split by topic",
+    chatShareLead: (messages: string, people: string): [string, string, string] => [
+      'Everything together, as in a chat without topics: ',
+      `${messages} messages`,
+      ` from ${people}.`,
+    ],
+    chatHoursTitle: 'What time is the chat busiest?',
+    chatHoursLead: (hour: string, messages: string): [string, string, string] => [
+      'Each bar is an hour of the day, with every message together. The chat is busiest at ',
+      hour,
+      `, with ${messages} messages.`,
+    ],
     shareTitle: 'How are the messages split between topics?',
     help: {
       label: 'How to read the topics',

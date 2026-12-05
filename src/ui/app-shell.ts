@@ -25,7 +25,7 @@ import { WeeklyWordsSection } from './sections/weekly-words';
 import { TopicHoursSection } from './sections/topic-hours';
 import { TopicShareSection } from './sections/topic-share';
 import { TopicToggle } from './components/topic-toggle';
-import { rememberTopics, topicSectionsShown, topicsPreferred } from './topic-view';
+import { rememberTopics, topicsPreferred } from './topic-view';
 import { DailyMessagesSection } from './sections/daily-messages';
 import { EmojisSection } from './sections/emojis';
 import { AwardsSection } from './sections/awards';
@@ -201,11 +201,15 @@ export function renderAppShell(
   const topicShare = new TopicShareSection(t, tooltip);
   const topicHours = new TopicHoursSection(t, tooltip);
   let topicsOn = topicsPreferred();
-  /** Shows or hides the topic charts; the rest of the page counts every message either way. */
+  /**
+   * Draws the topic charts split by topic, or as one single chat when the split is off; the rest
+   * of the page counts every message either way.
+   */
   const applyTopics = (): void => {
-    const shown = topicSectionsShown(Boolean(view?.topics), topicsOn);
-    topicShare.element.hidden = !shown;
-    topicHours.element.hidden = !shown;
+    if (!view) return;
+    topicToggle.element.hidden = !view.topics;
+    topicShare.render(view, topicsOn);
+    topicHours.render(view, topicsOn);
   };
   const topicToggle = new TopicToggle(t, topicsOn, (on) => {
     topicsOn = on;
@@ -414,9 +418,6 @@ export function renderAppShell(
         if (month) {
           messageKinds.render(view);
           weeklyWords.render(view);
-          topicShare.render(view);
-          topicHours.render(view);
-          topicToggle.element.hidden = !view.topics;
           applyTopics();
         }
         wordCloud.render(view, id);

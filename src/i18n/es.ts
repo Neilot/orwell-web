@@ -430,6 +430,19 @@ export const es = {
     general: 'General (sin tópico)',
     others: 'Otros tópicos',
     toggle: 'Ver por tópicos',
+    all: 'Todo el chat',
+    chatShareTitle: 'Los mensajes del chat, sin dividir por tópicos',
+    chatShareLead: (messages: string, people: string): [string, string, string] => [
+      'Todo va junto, como en un chat sin tópicos: ',
+      `${messages} mensajes`,
+      ` de ${people}.`,
+    ],
+    chatHoursTitle: '¿A qué hora se mueve el chat?',
+    chatHoursLead: (hour: string, messages: string): [string, string, string] => [
+      'Cada barra es una hora del día, con todos los mensajes juntos. El chat se mueve más a las ',
+      hour,
+      `, con ${messages} mensajes.`,
+    ],
     shareTitle: '¿Cómo se reparten los mensajes entre los tópicos?',
     help: {
       label: 'Cómo leer los tópicos',

@@ -97,9 +97,12 @@ export const TOP_PAIRS = 10;
 /** Named topics shown one by one; the quieter ones are added up as "other topics". */
 export const MAX_TOPICS = 7;
 
-/** One slice of the messages: a topic, the chat outside topics, or the quieter topics together. */
+/**
+ * One slice of the messages: a topic, the chat outside topics, the quieter topics together, or
+ * (`all`) the whole chat when topics are not told apart.
+ */
 export interface TopicView extends Omit<TopicActivity, 'top'> {
-  readonly kind: 'topic' | 'general' | 'others';
+  readonly kind: 'topic' | 'general' | 'others' | 'all';
   /** Share of the period's messages, 0–1. */
   readonly share: number;
   /** Who wrote most in it; empty for the quieter topics together. */

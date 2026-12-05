@@ -7,13 +7,16 @@ import { el } from '../dom';
 import { formatInt, formatShare } from '../format';
 import { writeLead } from '../lead';
 import { personName } from '../people';
+import { topicSlices } from '../topic-view';
 
 /**
  * "¿Cómo se reparten los mensajes entre los tópicos?": one bar split by topic, and a card per
  * topic with its share, its messages and who writes most in it. Only for groups with topics.
+ * With the topic view off it is a single card for the whole chat.
  */
 export class TopicShareSection {
   readonly element = el('section', 'card');
+  private readonly title: HTMLElement;
   private readonly lead = el('p', 'callout');
   private readonly bar = el('div', 'tp-stack');
   private readonly cards = el('div', 'tp-cards');
@@ -24,9 +27,9 @@ export class TopicShareSection {
   ) {
     const tt = t.topics;
     this.element.setAttribute('aria-labelledby', 'h-topics');
-    const title = el('h2', undefined, tt.shareTitle);
-    title.id = 'h-topics';
-    const heading = new HelpButton(title, tt.help.label, tt.help.title, tt.help.paragraphs);
+    this.title = el('h2', undefined, tt.shareTitle);
+    this.title.id = 'h-topics';
+    const heading = new HelpButton(this.title, tt.help.label, tt.help.title, tt.help.paragraphs);
     const head = el('div', 'head');
     head.append(heading.element);
     this.bar.setAttribute('aria-hidden', 'true');
@@ -34,18 +37,28 @@ export class TopicShareSection {
     this.element.append(head, this.lead, this.bar, this.cards);
   }
 
-  render(view: MonthView): void {
+  render(view: MonthView, split: boolean): void {
     const { t, tooltip } = this;
     const tt = t.topics;
-    const topics = view.topics;
+    const topics = topicSlices(view, split);
     this.element.hidden = !topics;
     if (!topics) return;
+    this.title.textContent = split ? tt.shareTitle : tt.chatShareTitle;
     const colors = topicColors(topics);
     const busiest = topics.find((topic) => topic.kind === 'topic');
     const inTopics = topics
       .filter((topic) => topic.kind !== 'general')
       .reduce((sum, topic) => sum + topic.share, 0);
-    if (busiest) {
+    const whole = topics.find((topic) => topic.kind === 'all');
+    if (whole) {
+      writeLead(
+        this.lead,
+        tt.chatShareLead(
+          formatInt(whole.messages),
+          tt.people(whole.writers, formatInt(whole.writers)),
+        ),
+      );
+    } else if (busiest) {
       writeLead(
         this.lead,
         tt.shareLead(busiest.title ?? '', formatInt(busiest.messages), formatShare(inTopics)),
