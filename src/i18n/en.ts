@@ -313,27 +313,6 @@ export const en: Messages = {
     minimum: (n: string) =>
       `People with at least ${n} messages with text are listed; when there are many, the 20 who write most.`,
   },
-  conversations: {
-    title: 'Conversations of the month',
-    help: {
-      label: 'How to read the conversations',
-      title: 'How to read this chart',
-      paragraphs: [
-        'Each row is a day and each bar a conversation: it starts at the time of the first message and ends at the time of the last one.',
-        "A conversation is messages in a row until the group goes quiet for three hours or more. One that goes past midnight continues on the next day's row.",
-        'The gaps are the hours when nobody wrote. The single dots are messages nobody followed.',
-      ],
-    },
-    leadCount: (n: string) => `${n} conversations`,
-    leadRest: (duration: string, day: string, messages: string) =>
-      ` this month. The longest lasted ${duration}: it started on ${day} and had ${messages} messages.`,
-    legendOther: 'Conversation',
-    legendLongest: 'The longest',
-    tipTitle: (day: string, time: string) => `${day}, ${time}`,
-    tipDuration: 'Length',
-    tipMessages: 'Messages',
-    tipPeople: 'People',
-  },
   when: {
     nothing: 'There are no messages to show here.',
     legendPerson: (name: string) => `${name}, stronger the more they write`,

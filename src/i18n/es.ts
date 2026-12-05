@@ -306,27 +306,6 @@ export const es = {
     minimum: (n: string) =>
       `Aparecen las personas con al menos ${n} mensajes con texto; si son muchas, las 20 que más escriben.`,
   },
-  conversations: {
-    title: 'Conversaciones del mes',
-    help: {
-      label: 'Cómo leer las conversaciones',
-      title: 'Cómo leer esta gráfica',
-      paragraphs: [
-        'Cada fila es un día y cada barra, una conversación: empieza a la hora del primer mensaje y termina a la hora del último.',
-        'Una conversación son mensajes seguidos hasta que el grupo se queda callado tres horas o más. Si pasa de la medianoche, sigue en la fila del día siguiente.',
-        'Los huecos son las horas en las que nadie escribió. Los puntos sueltos son mensajes que nadie siguió.',
-      ],
-    },
-    leadCount: (n: string) => `${n} conversaciones`,
-    leadRest: (duration: string, day: string, messages: string) =>
-      ` este mes. La más larga duró ${duration}: empezó el ${day} y tuvo ${messages} mensajes.`,
-    legendOther: 'Conversación',
-    legendLongest: 'La más larga',
-    tipTitle: (day: string, time: string) => `${day}, ${time}`,
-    tipDuration: 'Duración',
-    tipMessages: 'Mensajes',
-    tipPeople: 'Personas',
-  },
   when: {
     nothing: 'No hay mensajes para mostrar aquí.',
     legendPerson: (name: string) => `${name}, más intenso cuanto más escribe`,

@@ -18,7 +18,6 @@ import { el } from './dom';
 import { formatInt } from './format';
 import { eyeIcon } from './icons';
 import { ConnectionsWheelSection } from './sections/connections-wheel';
-import { ConversationsSection } from './sections/conversations';
 import { DayEndsSection } from './sections/day-ends';
 import { MessageLengthsSection } from './sections/message-lengths';
 import { PairsSection } from './sections/pairs';
@@ -195,7 +194,6 @@ export function renderAppShell(
   const stars = new StarMessagesSection(t, select);
   const pairs = new PairsSection(t, tooltip);
   const lengths = new MessageLengthsSection(t, tooltip);
-  const conversations = new ConversationsSection(t, tooltip);
   const dayEnds = new DayEndsSection(t, tooltip);
   const weeklyWords = new WeeklyWordsSection(t, tooltip);
   const topicShare = new TopicShareSection(t, tooltip);
@@ -252,7 +250,6 @@ export function renderAppShell(
         [dayEnds.element, false],
         [hours.element, true],
         [peopleTimes.element, true],
-        [conversations.element, true],
       ],
     ],
     [
@@ -390,7 +387,6 @@ export function renderAppShell(
         scatter.render(view, id);
         break;
       case 'when':
-        if (month) conversations.render(view);
         hourBars.render(view, markedPerson);
         dayBars.render(view, markedPerson);
         replySpeed.render(view, markedPerson);
