@@ -24,6 +24,8 @@ import { PairsSection } from './sections/pairs';
 import { WeeklyWordsSection } from './sections/weekly-words';
 import { TopicHoursSection } from './sections/topic-hours';
 import { TopicShareSection } from './sections/topic-share';
+import { TopicToggle } from './components/topic-toggle';
+import { rememberTopics, topicSectionsShown, topicsPreferred } from './topic-view';
 import { DailyMessagesSection } from './sections/daily-messages';
 import { EmojisSection } from './sections/emojis';
 import { AwardsSection } from './sections/awards';
@@ -198,6 +200,18 @@ export function renderAppShell(
   const weeklyWords = new WeeklyWordsSection(t, tooltip);
   const topicShare = new TopicShareSection(t, tooltip);
   const topicHours = new TopicHoursSection(t, tooltip);
+  let topicsOn = topicsPreferred();
+  /** Shows or hides the topic charts; the rest of the page counts every message either way. */
+  const applyTopics = (): void => {
+    const shown = topicSectionsShown(Boolean(view?.topics), topicsOn);
+    topicShare.element.hidden = !shown;
+    topicHours.element.hidden = !shown;
+  };
+  const topicToggle = new TopicToggle(t, topicsOn, (on) => {
+    topicsOn = on;
+    rememberTopics(on);
+    applyTopics();
+  });
   const life = new GroupLifeSection(t, tooltip, (month) => {
     showMonth(month);
   });
@@ -255,6 +269,7 @@ export function renderAppShell(
     [
       'what',
       [
+        [topicToggle.element, true],
         [wordCloud.element, true],
         [weeklyWords.element, true],
         [topicShare.element, true],
@@ -401,6 +416,8 @@ export function renderAppShell(
           weeklyWords.render(view);
           topicShare.render(view);
           topicHours.render(view);
+          topicToggle.element.hidden = !view.topics;
+          applyTopics();
         }
         wordCloud.render(view, id);
         stars.render(view, markedPerson);

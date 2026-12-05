@@ -417,6 +417,8 @@ body.is-loading #pick{opacity:.7;cursor:progress}
 .tgl[aria-pressed="true"] i{background:var(--accent-fill)}
 .tgl[aria-pressed="true"] i::after{transform:translateX(12px);background:#fff}
 @media (prefers-reduced-motion:reduce){.tgl i,.tgl i::after{transition:none}}
+.topic-switch{display:flex;justify-content:flex-end}
+.topic-switch[hidden]{display:none}
 .foot{color:var(--muted);font-size:13px;max-width:90ch}
 .scrollx{overflow-x:auto}
 @media (max-width:1000px){.kpis{grid-template-columns:repeat(3,minmax(0,1fr))}.awards{grid-template-columns:repeat(2,minmax(0,1fr))}.persona{grid-template-columns:minmax(0,1fr)}}

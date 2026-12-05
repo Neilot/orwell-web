@@ -429,6 +429,7 @@ export const es = {
   topics: {
     general: 'General (sin tópico)',
     others: 'Otros tópicos',
+    toggle: 'Ver por tópicos',
     shareTitle: '¿Cómo se reparten los mensajes entre los tópicos?',
     help: {
       label: 'Cómo leer los tópicos',

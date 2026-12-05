@@ -436,6 +436,7 @@ export const en: Messages = {
   topics: {
     general: 'General (no topic)',
     others: 'Other topics',
+    toggle: 'Split by topic',
     shareTitle: 'How are the messages split between topics?',
     help: {
       label: 'How to read the topics',
